@@ -1,0 +1,115 @@
+# ====================
+# СЕКРЕТЫ И КОНФИГИ
+# ====================
+# Файлы с токенами (НИ В КОЕМ СЛУЧАЕ НЕ ПУШИТЬ!)
+.env
+bot.env
+*.env
+*.token
+*.secret
+config.ini
+secrets.py
+
+# ====================
+# ВРЕМЕННЫЕ ФАЙЛЫ БОТА
+# ====================
+downloads/
+*.mp3
+*.mp4
+*.webm
+*.ogg
+*.wav
+temp/
+tmp/
+
+# ====================
+# PYTHON
+# ====================
+# Кэш и скомпилированные файлы
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Виртуальное окружение
+venv/
+env/
+ENV/
+.venv/
+.env/
+virtualenv/
+
+# Файлы распространяемых пакетов
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+*.tgz
+
+# Инструменты тестирования
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ====================
+# РЕДАКТОРЫ И IDE
+# ====================
+# VS Code
+.vscode/
+*.code-workspace
+.settings/
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+*.un~
+
+# ====================
+# ЛОГИ И ОТЛАДКА
+# ====================
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# ====================
+# ОПЕРАЦИОННЫЕ СИСТЕМЫ
+# ====================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+*.directory
+
+# ====================
+# ФАЙЛЫ ПРОЕКТА (опционально)
+# ====================
+# Если хочешь исключить конкретные файлы
+# .env.local
+# .env.production
