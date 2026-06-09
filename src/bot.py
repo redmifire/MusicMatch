@@ -1,16 +1,16 @@
-# bot.py - главный файл с ботом
+# src.py - главный файл с ботом
 
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
-from bot.parser import search_tracks_on_risa, parse_track_rating, parse_review_page
+from src.parser import search_tracks_on_risa, parse_track_rating, parse_review_page
 import os
 import static_ffmpeg
 from dotenv import load_dotenv
-from bot.ydl_config import get_ydl_opts  # если нужны прямые настройки
-from bot.utils import search_tracks, download_with_retry
-load_dotenv('bot.env')
+from src.ydl_config import get_ydl_opts  # если нужны прямые настройки
+from src.utils import search_tracks, download_with_retry
+load_dotenv('src.env')
 
-TOKEN = os.getenv('BOT_TOKEN')
+TOKEN = os.getenv('src_TOKEN')
 
 if not TOKEN:
     raise ValueError('Токен бота не найден')
