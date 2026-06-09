@@ -3,7 +3,7 @@
 import yt_dlp
 import os
 import asyncio
-from ydl_config import get_ydl_opts, get_search_opts
+from bot.ydl_config import get_ydl_opts, get_search_opts
 
 
 async def search_tracks(query, max_results=5):
