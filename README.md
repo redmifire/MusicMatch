@@ -14,7 +14,6 @@ Telegram бот для поиска и скачивания музыки с YouT
 - `/start` - Запустить бота
 - `/help` - Помощь
 - `/music <название>` - Найти и скачать трек
-- `/risa <название>` - Найти оценку трека на сайте
 
 ## Установка
 
@@ -28,5 +27,4 @@ Telegram бот для поиска и скачивания музыки с YouT
 - Python 3.14+
 - python-telegram-bot
 - yt-dlp
-- BeautifulSoup4
 - static-ffmpeg
