@@ -85,9 +85,9 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await query.edit_message_text(
             "🎵 *Отлично! Теперь отправь мне название трека или исполнителя.*\n\n"
             "Примеры:\n"
-            "• Imagine Dragons Believer\n"
-            "• Miyagi & Эндшпиль\n"
-            "• Скриптонит\n\n"
+            "• SALUKI\n"
+            "• A$THMA BOYS\n"
+            "• CUPSIZE\n\n"
             "Просто напиши название в чат 👇",
             parse_mode='Markdown'
         )
@@ -234,7 +234,6 @@ async def handle_track_name(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     return ConversationHandler.END
 
-
 async def handle_track_selection(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Обработчик нажатия на кнопку с треком"""
     query = update.callback_query
@@ -329,7 +328,6 @@ async def handle_track_selection(update: Update, context: ContextTypes.DEFAULT_T
     
     search_results.pop(callback_data, None)
 
-
 async def music_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Обработчик команды /music для обратной совместимости"""
     if context.args:
@@ -345,6 +343,25 @@ async def music_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
             parse_mode='Markdown'
         )
 
+async def handle_cancel_search(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Обработчик кнопки Отмена при поиске треков"""
+    query = update.callback_query
+    await query.answer()
+    
+    # Возвращаем главное меню
+    keyboard = [
+        [InlineKeyboardButton("🎵 Поиск музыки", callback_data="search_music")],
+        [InlineKeyboardButton("ℹ️ Помощь", callback_data="help"),
+         InlineKeyboardButton("📊 GitHub", callback_data="github")],
+        [InlineKeyboardButton("🌐 Наш сайт", callback_data="website", url="https://redmifire.github.io/MusicMatch")],
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    
+    await query.edit_message_text(
+        "🎵 *Главное меню*\n\nВыбери действие:",
+        parse_mode='Markdown',
+        reply_markup=reply_markup
+    )
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Команда /help"""
@@ -362,7 +379,6 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Бот полностью бесплатный и без ограничений!"
     )
     await update.message.reply_text(help_text, parse_mode='Markdown')
-
 
 def main():
     print("🎵 MusicMatch Bot запускается...")
@@ -392,11 +408,12 @@ def main():
     app.add_handler(conv_handler)
     app.add_handler(CallbackQueryHandler(button_handler, pattern="^(help|github|back_to_menu|search_music)$"))
     app.add_handler(CallbackQueryHandler(handle_track_selection, pattern="^dl_"))
-    app.add_handler(CallbackQueryHandler(button_handler, pattern="^cancel_search$"))
+    
+    # 👇 ЭТОТ ОБРАБОТЧИК НУЖНО ДОБАВИТЬ (или раскомментировать)
+    app.add_handler(CallbackQueryHandler(handle_cancel_search, pattern="^cancel_search$"))
     
     print("✅ Бот запущен!")
     app.run_polling()
-
 
 if __name__ == '__main__':
     main()
