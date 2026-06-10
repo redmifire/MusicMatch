@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicMatch Bot — Telegram бот для поиска музыки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #997f7f, #9751da);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Telegram Button */
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #2b2d42;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid #4f46e5;
+        }
+
+        .telegram-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Features */
+        .features {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #f1f5f9;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #4f46e5;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+        }
+
+        /* Commands */
+        .commands {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 60px 0;
+            border-radius: 40px;
+            margin: 40px 0;
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .command-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .command-name {
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            font-weight: bold;
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+
+        .command-desc {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* How to use */
+        .how-to {
+            padding: 60px 0;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+            width: 200px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #4f46e5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+            color: #64748b;
+        }
+
+        /* Media */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+            .subtitle {
+                font-size: 16px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🎵</div>
+            <h1>MusicMatch Bot</h1>
+            <p class="subtitle">
+                Telegram бот для поиска и скачивания музыки<br>
+                Просто отправь название трека и получи аудиофайл
+            </p>
+            <a href="https://t.me/Music_Match_robot" class="telegram-btn" target="_blank">
+                📱 Открыть в Telegram
+            </a>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <h2 class="section-title">Возможности</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Поиск треков</h3>
+                    <p>Ищи любую музыку по названию или исполнителю. Бот найдёт трек на YouTube.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⬇️</div>
+                    <h3>Скачивание в MP3</h3>
+                    <p>Скачивай треки в формате MP3 высокого качества прямо в Telegram.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎧</div>
+                    <h3>Выбор трека</h3>
+                    <p>Из найденных вариантов выбери нужный — бот покажет кнопки с вариантами.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Быстро</h3>
+                    <p>Скорость зависит только от твоего интернета и качества трека.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🆓</div>
+                    <h3>Совершенно бесплатно</h3>
+                    <p>Бот абсолютно бесплатный, без ограничений и рекламы.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Безопасно</h3>
+                    <p>Бот не хранит твои данные и загруженные файлы.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commands -->
+        <div class="commands">
+            <h2 class="section-title">Команды бота</h2>
+            <div class="commands-grid">
+                <div class="command-item">
+                    <div class="command-name">/start</div>
+                    <div class="command-desc">Запустить бота</div>
+                </div>
+                <div class="command-item">
+                    <div class="command-name">/help</div>
+                    <div class="command-desc">Показать помощь</div>
+                </div>
+                <div class="command-item">
+                    <div class="command-name">/music [название]</div>
+                    <div class="command-desc">Найти и скачать трек</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to use -->
+        <div class="how-to">
+            <h2 class="section-title">Как пользоваться</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Напиши /start</h3>
+                    <p>Запусти бота в Telegram</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Отправь /music</h3>
+                    <p>Вместе с названием трека</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Выбери вариант</h3>
+                    <p>Нажми на кнопку с треком</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Слушай!</h3>
+                    <p>Получи аудиофайл</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пример -->
+        <div class="commands" style="background: rgba(79, 70, 229, 0.1);">
+            <h2 class="section-title">Пример использования</h2>
+            <div style="text-align: center; max-width: 500px; margin: 0 auto;">
+                <div style="background: #1e1e2e; border-radius: 15px; padding: 20px; text-align: left;">
+                    <div style="color: #a855f7;">👤 Вы:</div>
+                    <div style="background: #2d2d3d; padding: 10px 15px; border-radius: 10px; margin: 10px 0 20px;">
+                        /music Imagine Dragons Believer
+                    </div>
+                    <div style="color: #a855f7;">🤖 Бот:</div>
+                    <div style="background: #2d2d3d; padding: 10px 15px; border-radius: 10px; margin: 10px 0;">
+                        🎧 Найдены треки:<br>
+                        • Imagine Dragons - Believer (3:45)<br>
+                        • Imagine Dragons - Believer (Lyrics)<br>
+                        • Imagine Dragons - Believer (Cover)<br>
+                        <br>
+                        👇 Нажми на нужный трек
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span style="background: #4f46e5; padding: 8px 15px; border-radius: 20px; font-size: 12px;">🎵 Believer (3:45)</span>
+                        <span style="background: #3d3d4d; padding: 8px 15px; border-radius: 20px; font-size: 12px;">🎵 Believer (Lyrics)</span>
+                        <span style="background: #3d3d4d; padding: 8px 15px; border-radius: 20px; font-size: 12px;">❌ Отмена</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>MusicMatch Bot — твой персональный музыкальный помощник в Telegram</p>
+            <p style="margin-top: 10px; font-size: 14px;">
+                <a href="https://github.com/redmifire/MusicMatch" style="color: #a855f7; text-decoration: none;">GitHub</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
